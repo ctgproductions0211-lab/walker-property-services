@@ -79,7 +79,7 @@ export default function PropertyManagersPage() {
             className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase mb-4"
             style={{ background: 'rgba(107,140,35,0.15)', color: '#7a9e28', border: '1px solid rgba(107,140,35,0.3)' }}
           >
-            For Property Managers
+            For Property Managers &amp; Landlords
           </div>
           <h1 className="text-4xl font-bold mb-5 leading-snug" style={{ color: '#f0f0f0' }}>
             Your Recurring Turnover Partner{' '}
@@ -219,7 +219,7 @@ export default function PropertyManagersPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
-              href="/submit"
+              href="/submit?type=property_manager"
               className="px-8 py-4 rounded-lg font-semibold transition-all hover:brightness-110 active:scale-95"
               style={{ background: '#5f7d1f', color: '#ffffff' }}
             >

@@ -4,11 +4,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
+import { AUDIENCE_LINKS } from '@/lib/audiences'
 
 const NAV = [
   { href: '/services',          label: 'Services' },
   { href: '/locations',         label: 'Service Areas' },
-  { href: '/property-managers', label: 'Property Managers' },
   { href: '/about',             label: 'About' },
   { href: '/faq',               label: 'FAQ' },
   { href: '/track',             label: 'Track a Job' },
@@ -17,10 +17,14 @@ const NAV = [
 export default function SiteHeader() {
   const pathname = usePathname()
   const menuRef = useRef<HTMLDetailsElement>(null)
+  const serveRef = useRef<HTMLDetailsElement>(null)
 
   useEffect(() => {
     if (menuRef.current) menuRef.current.open = false
+    if (serveRef.current) serveRef.current.open = false
   }, [pathname])
+
+  const servingActive = AUDIENCE_LINKS.some((a) => pathname === a.href)
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
@@ -35,6 +39,23 @@ export default function SiteHeader() {
         </Link>
 
         <nav className="hidden xl:flex items-center gap-5" aria-label="Main">
+          <details ref={serveRef} className="relative">
+            <summary
+              className="list-none cursor-pointer text-sm flex items-center gap-1 hover:text-white [&::-webkit-details-marker]:hidden"
+              style={{ color: servingActive ? '#9cc23a' : '#a0a0a0' }}
+            >
+              Who We Serve
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <div className="absolute left-0 mt-3 w-80 rounded-xl p-2 shadow-2xl" style={{ background: '#161616', border: '1px solid #2e2e2e' }}>
+              {AUDIENCE_LINKS.map((a) => (
+                <Link key={a.href} href={a.href} className="block px-3 py-2.5 rounded-lg hover:bg-white/5">
+                  <span className="block text-sm font-medium" style={{ color: pathname === a.href ? '#9cc23a' : '#f0f0f0' }}>{a.label}</span>
+                  <span className="block text-xs mt-0.5" style={{ color: '#8a8a8a' }}>{a.short}</span>
+                </Link>
+              ))}
+            </div>
+          </details>
           {NAV.map(({ href, label }) => (
             <Link
               key={href}
@@ -73,10 +94,17 @@ export default function SiteHeader() {
                 <path d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </summary>
-            <div className="absolute right-0 mt-2 w-60 rounded-xl p-2 shadow-2xl" style={{ background: '#161616', border: '1px solid #2e2e2e' }}>
+            <div className="absolute right-0 mt-2 w-64 max-h-[75vh] overflow-y-auto rounded-xl p-2 shadow-2xl" style={{ background: '#161616', border: '1px solid #2e2e2e' }}>
               <Link href="/" className="block px-3 py-2.5 rounded-lg text-sm hover:bg-white/5" style={{ color: pathname === '/' ? '#9cc23a' : '#e0e0e0' }}>
                 Home
               </Link>
+              <p className="px-3 pt-2 pb-1 text-[10px] uppercase tracking-widest font-semibold" style={{ color: '#7a7a7a' }}>Who We Serve</p>
+              {AUDIENCE_LINKS.map((a) => (
+                <Link key={a.href} href={a.href} className="block px-3 py-2 rounded-lg text-sm hover:bg-white/5" style={{ color: pathname === a.href ? '#9cc23a' : '#e0e0e0' }}>
+                  {a.label}
+                </Link>
+              ))}
+              <div className="my-1 border-t" style={{ borderColor: '#2e2e2e' }} />
               {NAV.map(({ href, label }) => (
                 <Link
                   key={href}

@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase-server'
 import { JOB_TYPE_LABELS, JOB_STATUS_LABELS, SERVICE_SELECTION_LABELS } from '@/types'
 import type { Job, JobStatus } from '@/types'
+import { CUSTOMER_TYPE_LABELS } from '@/lib/audiences'
+import type { CustomerType } from '@/lib/audiences'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,12 +22,14 @@ export async function GET() {
   const { data, error } = await supabase.from('jobs').select('*').order('created_at', { ascending: false })
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
-  const header = ['Submitted', 'Tracking Code', 'Status', 'Customer', 'Phone', 'Email', 'Address', 'Job Type', 'Size Requested', 'Quote', 'AI Estimate', 'Customer Notes', 'Internal Notes', 'Lead Source']
+  const header = ['Submitted', 'Tracking Code', 'Status', 'Customer', 'Customer Type', 'Company', 'Phone', 'Email', 'Address', 'Job Type', 'Size Requested', 'Quote', 'AI Estimate', 'Customer Notes', 'Internal Notes', 'Lead Source']
   const rows = ((data as Job[]) ?? []).map((j) => [
     new Date(j.created_at).toLocaleString('en-US', { timeZone: 'America/New_York' }),
     j.tracking_code,
     JOB_STATUS_LABELS[j.status as JobStatus] ?? j.status,
     j.customer_name,
+    j.customer_type ? CUSTOMER_TYPE_LABELS[j.customer_type as CustomerType] ?? j.customer_type : '',
+    j.company_name,
     j.customer_phone,
     j.customer_email,
     j.property_address,

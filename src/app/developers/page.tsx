@@ -1,14 +1,15 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
+import { DEMOLITION_NOTE } from '@/lib/audiences'
 import SiteHeader from '@/components/SiteHeader'
 import JsonLd from '@/components/JsonLd'
 import { getSiteUrl } from '@/lib/site-url'
 import { breadcrumbJsonLd, pageJsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Demolition & Site Prep for Developers in Philadelphia | Walker',
-  description: 'Interior demolition, site prep, and debris removal for real estate developers across Philadelphia and the tri-state area. Free project quotes.',
+  title: 'Demo & Site Prep for Developers & Contractors | Walker',
+  description: 'Interior demolition support, site prep, debris removal, and construction cleanup for developers and general contractors across Philadelphia. Free quotes.',
   alternates: { canonical: '/developers' },
 }
 
@@ -75,7 +76,7 @@ export default function DevelopersPage() {
             className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase mb-4"
             style={{ background: 'rgba(107,140,35,0.15)', color: '#7a9e28', border: '1px solid rgba(107,140,35,0.3)' }}
           >
-            For Real Estate Developers
+            For Developers &amp; Contractors
           </div>
           <h1 className="text-4xl font-bold mb-5 leading-snug" style={{ color: '#f0f0f0' }}>
             Site Prep &amp; Demo for{' '}
@@ -84,8 +85,10 @@ export default function DevelopersPage() {
           <p className="text-lg leading-relaxed" style={{ color: '#888888' }}>
             Walker Property Services handles the pre-construction heavy work — interior demolition,
             lot clearance, debris removal, and site preparation — so your project timeline stays on
-            track from day one.
+            track from day one. General contractors use us for post-construction cleanup and material
+            haul-away between trades.
           </p>
+          <p className="text-xs mt-4" style={{ color: '#8a8a8a' }}>{DEMOLITION_NOTE}</p>
         </div>
 
         {/* Services */}
@@ -208,7 +211,7 @@ export default function DevelopersPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
-              href="/submit"
+              href="/submit?type=developer"
               className="px-8 py-4 rounded-lg font-semibold transition-all hover:brightness-110 active:scale-95"
               style={{ background: '#5f7d1f', color: '#ffffff' }}
             >

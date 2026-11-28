@@ -8,6 +8,7 @@ import { SERVICE_CATEGORIES } from '@/lib/services'
 import { LOCATION_REGIONS } from '@/lib/locations'
 import { businessJsonLd, NORTHEAST_PHILLY } from '@/lib/seo'
 import { AI_ESTIMATES_ENABLED } from '@/lib/features'
+import { AUDIENCE_LINKS } from '@/lib/audiences'
 
 export const metadata: Metadata = {
   title: 'Philadelphia Junk Removal, Cleanouts & Demolition | Walker',
@@ -38,12 +39,6 @@ const REASONS = [
   { title: 'Free estimates',            desc: 'No cost to get a quote. Send photos for the fastest, most accurate number.' },
   { title: 'Before & after documentation', desc: 'Photo records of every job — useful for property managers, owners, and insurers.' },
   { title: 'Online job tracking',       desc: 'Every request gets a tracking code so you always know where your job stands.' },
-]
-
-const AUDIENCES = [
-  { title: 'Property Managers',     desc: 'A recurring turnover partner with documented before/after reporting and fast scheduling.', href: '/property-managers' },
-  { title: 'Real Estate Developers', desc: 'Site prep, interior demolition, and debris removal across every phase of development.', href: '/developers' },
-  { title: 'Landlords & Homeowners', desc: 'Fast cleanouts, turnover prep, and painting between tenants, listings, or a move.', href: '/about' },
 ]
 
 export default function HomePage() {
@@ -79,7 +74,7 @@ export default function HomePage() {
               </h1>
 
               <p className="text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-4 lg:mb-6" style={{ color: '#a8a8a8' }}>
-                <span className="hidden sm:inline">Walker Property Services clears, guts, and preps properties across Philadelphia and the tri-state area. </span>
+                <span className="hidden sm:inline">Property readiness, facilities support, and project services across Philadelphia and the tri-state area. </span>
                 <span className="sm:hidden">Philadelphia &amp; tri-state cleanouts, demo, and prep. </span>
                 One call. One invoice. One vendor.
               </p>
@@ -140,6 +135,27 @@ export default function HomePage() {
               <div className="mt-2 lg:mt-3 -mx-4 sm:-mx-6 -mb-4 sm:-mb-6">
                 <JunkTruckAnimation />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Choose your path */}
+        <section className="px-4 sm:px-6 py-14 sm:py-16 border-t border-white/10">
+          <div className="max-w-6xl mx-auto">
+            <SectionHeading eyebrow="Who we serve" title="Choose your path" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {AUDIENCE_LINKS.map(({ href, label, short }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group rounded-2xl p-6 flex flex-col gap-2 transition-all hover:-translate-y-0.5"
+                  style={{ background: '#161616', border: '1px solid #2a2a2a' }}
+                >
+                  <h3 className="font-semibold" style={{ color: GREEN_LIGHT }}>{label}</h3>
+                  <p className="text-sm leading-relaxed flex-1" style={{ color: '#9a9a9a' }}>{short}</p>
+                  <span className="text-sm mt-2 transition-transform group-hover:translate-x-1" style={{ color: '#f0f0f0' }}>See how we help →</span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -213,27 +229,6 @@ export default function HomePage() {
                   <h3 className="font-semibold mb-1.5" style={{ color: '#f0f0f0' }}>{r.title}</h3>
                   <p className="text-sm leading-relaxed" style={{ color: '#9a9a9a' }}>{r.desc}</p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Who we serve */}
-        <section className="px-4 sm:px-6 py-16 sm:py-20 border-t border-white/10" style={{ background: '#111111' }}>
-          <div className="max-w-6xl mx-auto">
-            <SectionHeading eyebrow="Who we serve" title="Trusted by the people who keep properties moving" />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {AUDIENCES.map(({ title, desc, href }) => (
-                <Link
-                  key={title}
-                  href={href}
-                  className="group rounded-2xl p-6 flex flex-col gap-2 transition-all hover:-translate-y-0.5"
-                  style={{ background: '#161616', border: '1px solid #2a2a2a' }}
-                >
-                  <h3 className="font-semibold" style={{ color: GREEN_LIGHT }}>{title}</h3>
-                  <p className="text-sm leading-relaxed flex-1" style={{ color: '#9a9a9a' }}>{desc}</p>
-                  <span className="text-sm mt-2 transition-transform group-hover:translate-x-1" style={{ color: '#f0f0f0' }}>Learn more →</span>
-                </Link>
               ))}
             </div>
           </div>

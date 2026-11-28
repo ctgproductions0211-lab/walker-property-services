@@ -3,6 +3,7 @@
 import { useActionState, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { submitJob } from '@/lib/actions'
+import { CUSTOMER_TYPES, CUSTOMER_TYPE_LABELS } from '@/lib/audiences'
 
 const MAX_PHOTOS = 5
 // Vercel rejects request bodies over ~4.5 MB, so phone photos are shrunk before upload.
@@ -72,6 +73,11 @@ export default function SubmitForm({ instantEstimates = false }: { instantEstima
   const utmSource   = searchParams.get('utm_source')   ?? ''
   const utmMedium   = searchParams.get('utm_medium')   ?? ''
   const utmCampaign = searchParams.get('utm_campaign') ?? ''
+  const typeParam   = searchParams.get('type') ?? ''
+  const [customerType, setCustomerType] = useState<string>(
+    fields.customer_type || ((CUSTOMER_TYPES as string[]).includes(typeParam) ? typeParam : '')
+  )
+  const isBusiness = customerType !== '' && customerType !== 'homeowner'
 
   function handlePathChange(path: ServicePath) {
     setServicePath(path)
@@ -116,6 +122,43 @@ export default function SubmitForm({ instantEstimates = false }: { instantEstima
           {state.error}
         </div>
       )}
+
+      {/* Who is asking */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="customer_type" style={labelStyle}>I am a…</label>
+          <select
+            id="customer_type"
+            name="customer_type"
+            value={customerType}
+            onChange={e => setCustomerType(e.target.value)}
+            style={{ ...inputStyle, cursor: 'pointer' }}
+          >
+            <option value="">Select one (optional)</option>
+            {CUSTOMER_TYPES.map(t => (
+              <option key={t} value={t}>{CUSTOMER_TYPE_LABELS[t]}</option>
+            ))}
+          </select>
+        </div>
+        {isBusiness && (
+          <div>
+            <label htmlFor="company_name" style={labelStyle}>
+              Company / Organization
+              <span style={{ color: '#888888', fontWeight: 400, marginLeft: '6px' }}>(optional)</span>
+            </label>
+            <input
+              id="company_name"
+              name="company_name"
+              autoComplete="organization"
+              defaultValue={fields.company_name}
+              placeholder="Company, agency, or school name"
+              style={inputStyle}
+              onFocus={e => (e.target.style.borderColor = '#6B8C23')}
+              onBlur={e => (e.target.style.borderColor = '#2e2e2e')}
+            />
+          </div>
+        )}
+      </div>
 
       {/* Name + Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

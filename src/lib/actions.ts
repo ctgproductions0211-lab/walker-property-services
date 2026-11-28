@@ -6,6 +6,7 @@ import { generateAIQuote } from '@/lib/ai-quote'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import type { JobType, AIAnalysis } from '@/types'
+import { CUSTOMER_TYPES } from '@/lib/audiences'
 
 function generateTrackingCode(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -25,7 +26,7 @@ export type SubmitJobState = {
 
 const SUBMIT_FIELDS = [
   'customer_name', 'customer_email', 'customer_phone', 'property_address',
-  'job_type', 'customer_notes', 'service_selection',
+  'job_type', 'customer_notes', 'service_selection', 'customer_type', 'company_name',
 ] as const
 
 const MAX_PHOTOS = 5
@@ -52,6 +53,8 @@ export async function submitJob(prevState: SubmitJobState, formData: FormData): 
   const jobType          = fields.job_type
   const customerNotes    = fields.customer_notes || null
   const serviceSelection = fields.service_selection || null
+  const customerType     = (CUSTOMER_TYPES as string[]).includes(fields.customer_type) ? fields.customer_type : null
+  const companyName      = fields.company_name || null
   const utmSource   = (formData.get('utm_source')   as string) || null
   const utmMedium   = (formData.get('utm_medium')   as string) || null
   const utmCampaign = (formData.get('utm_campaign') as string) || null
@@ -109,8 +112,14 @@ export async function submitJob(prevState: SubmitJobState, formData: FormData): 
   let photosLinkable = true
   try {
     supabase = await createClient()
-    let { error } = await supabase.from('jobs').insert({ ...baseInsert, service_selection: serviceSelection })
-    if (error && (error.code === '42703' || error.code === 'PGRST204' || error.message?.includes('service_selection'))) {
+    // Optional columns are added over time; fall back to the core fields if one is missing.
+    let { error } = await supabase.from('jobs').insert({
+      ...baseInsert,
+      service_selection: serviceSelection,
+      customer_type:     customerType,
+      company_name:      companyName,
+    })
+    if (error && (error.code === '42703' || error.code === 'PGRST204' || error.message?.includes('column'))) {
       ({ error } = await supabase.from('jobs').insert(baseInsert))
     }
     // Older schemas use a numeric id; let the database assign it and skip photo records.
@@ -170,6 +179,8 @@ export async function submitJob(prevState: SubmitJobState, formData: FormData): 
       aiQuoteHigh:      aiResult?.quoteHigh ?? null,
       aiAnalysis:       aiResult?.analysis ?? null,
       serviceSelection,
+      customerType,
+      companyName,
       savedToDashboard: !dbError,
       attachments:      validPhotos.map((p, i) => ({ filename: p.name || `photo-${i + 1}.jpg`, content: photoBuffers[i] })),
     })

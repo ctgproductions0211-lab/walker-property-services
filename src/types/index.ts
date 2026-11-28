@@ -38,6 +38,8 @@ export interface Job {
   utm_medium: string | null
   utm_campaign: string | null
   service_selection: string | null
+  customer_type: string | null
+  company_name: string | null
 }
 
 export const SERVICE_SELECTION_LABELS: Record<string, string> = {

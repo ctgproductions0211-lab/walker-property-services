@@ -1,6 +1,8 @@
 import { Resend } from 'resend'
 import { JOB_TYPE_LABELS } from '@/types'
 import { SERVICE_SELECTION_LABELS } from '@/types'
+import { CUSTOMER_TYPE_LABELS } from '@/lib/audiences'
+import type { CustomerType } from '@/lib/audiences'
 import type { JobType, AIAnalysis } from '@/types'
 
 function esc(value: string): string {
@@ -28,6 +30,8 @@ interface JobNotificationParams {
   aiQuoteHigh:     number | null
   aiAnalysis:      AIAnalysis | null
   serviceSelection?: string | null
+  customerType?:   string | null
+  companyName?:    string | null
   savedToDashboard?: boolean
   attachments?:    { filename: string; content: Buffer }[]
 }
@@ -47,6 +51,10 @@ export async function sendJobNotificationEmail(params: JobNotificationParams) {
     : null
 
   const jobTypeLabel = JOB_TYPE_LABELS[jobType] ?? esc(jobType)
+  const customerTypeLabel = params.customerType
+    ? esc(CUSTOMER_TYPE_LABELS[params.customerType as CustomerType] ?? params.customerType)
+    : null
+  const companyName = params.companyName ? esc(params.companyName) : null
 
   const photosSection = attachments.length > 0 && photoLinks.length === 0
     ? `
@@ -179,6 +187,16 @@ export async function sendJobNotificationEmail(params: JobNotificationParams) {
           <td style="color:#8a9bb0;font-size:13px;padding:5px 0;width:140px;vertical-align:top;">Customer</td>
           <td style="color:#f5f7fa;font-size:13px;padding:5px 0;font-weight:600;">${customerName}</td>
         </tr>
+        ${customerTypeLabel ? `
+        <tr>
+          <td style="color:#8a9bb0;font-size:13px;padding:5px 0;">Customer Type</td>
+          <td style="color:#f5f7fa;font-size:13px;padding:5px 0;">${customerTypeLabel}</td>
+        </tr>` : ''}
+        ${companyName ? `
+        <tr>
+          <td style="color:#8a9bb0;font-size:13px;padding:5px 0;">Company</td>
+          <td style="color:#f5f7fa;font-size:13px;padding:5px 0;">${companyName}</td>
+        </tr>` : ''}
         ${customerEmail ? `
         <tr>
           <td style="color:#8a9bb0;font-size:13px;padding:5px 0;">Email</td>

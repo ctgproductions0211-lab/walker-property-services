@@ -17,6 +17,9 @@ export const BUSINESS = {
     'Dumpster Rentals',
     'Commercial & Office Cleanouts',
     'Interior Painting',
+    'Moving & Furniture Removal Assistance',
+    'Basic Maintenance Support',
+    'Commercial & Institutional Facilities Support',
     'Property Preparation',
   ],
 }
@@ -43,7 +46,7 @@ export function locationFaqs(name: string): { q: string; a: string }[] {
     },
     {
       q: `Do you do demolition in ${name}?`,
-      a: `Yes. We handle interior and selective demolition in ${name}, including kitchen and bathroom tear-outs, drywall, and flooring removal, and we haul away the debris.`,
+      a: `Yes. We handle interior and selective demolition in ${name}, including kitchen and bathroom tear-outs, drywall, and flooring removal, and we haul away the debris. Demolition is subject to licensing, insurance coverage, and scope review.`,
     },
     {
       q: `Can I rent a dumpster in ${name}?`,

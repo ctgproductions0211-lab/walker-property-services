@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import MobileQuoteBar from '@/components/MobileQuoteBar'
 import { SERVICE_CATEGORIES } from '@/lib/services'
+import { AUDIENCE_LINKS } from '@/lib/audiences'
 
 const POPULAR_AREAS = [
   { name: 'Northeast Philadelphia', slug: 'northeast-philadelphia' },
@@ -46,7 +47,17 @@ export default function Footer() {
         </div>
 
         {/* Service and area links */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl text-center sm:text-left mb-2">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl text-center sm:text-left mb-2">
+          <div>
+            <p className="text-xs uppercase tracking-widest font-semibold mb-2" style={{ color: '#a0a0a0' }}>Who We Serve</p>
+            <ul className="flex flex-col gap-1">
+              {AUDIENCE_LINKS.map((a) => (
+                <li key={a.href}>
+                  <Link href={a.href} className="text-xs hover:underline" style={{ color: '#888888' }}>{a.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div>
             <p className="text-xs uppercase tracking-widest font-semibold mb-2" style={{ color: '#a0a0a0' }}>Services</p>
             <ul className="flex flex-col gap-1">

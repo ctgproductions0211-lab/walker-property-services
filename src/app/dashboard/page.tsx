@@ -5,6 +5,8 @@ import { JOB_TYPE_LABELS, SERVICE_SELECTION_LABELS } from '@/types'
 import type { Job } from '@/types'
 import StatusSelect from './_components/StatusSelect'
 import AutoRefresh from './_components/AutoRefresh'
+import { CUSTOMER_TYPES, CUSTOMER_TYPE_LABELS } from '@/lib/audiences'
+import type { CustomerType } from '@/lib/audiences'
 
 export const metadata: Metadata = {
   title: 'Dashboard | Walker Property Services',
@@ -52,11 +54,11 @@ function quoteCell(job: Job) {
 }
 
 interface Props {
-  searchParams: Promise<{ status?: string; q?: string }>
+  searchParams: Promise<{ status?: string; q?: string; type?: string }>
 }
 
 export default async function DashboardPage({ searchParams }: Props) {
-  const { status = '', q = '' } = await searchParams
+  const { status = '', q = '', type = '' } = await searchParams
   const search = q.trim().toLowerCase()
 
   let jobs: Job[] = []
@@ -89,6 +91,7 @@ export default async function DashboardPage({ searchParams }: Props) {
 
   const visible = jobs.filter((j) => {
     if (status && j.status !== status) return false
+    if (type && j.customer_type !== type) return false
     if (!search) return true
     return [j.customer_name, j.customer_email, j.customer_phone, j.property_address, j.tracking_code]
       .some((v) => v?.toLowerCase().includes(search))
@@ -98,6 +101,7 @@ export default async function DashboardPage({ searchParams }: Props) {
     const params = new URLSearchParams()
     if (key) params.set('status', key)
     if (q) params.set('q', q)
+    if (type) params.set('type', type)
     const qs = params.toString()
     return qs ? `/dashboard?${qs}` : '/dashboard'
   }
@@ -140,6 +144,16 @@ export default async function DashboardPage({ searchParams }: Props) {
       <div className="flex flex-col lg:flex-row lg:items-center gap-3 mb-5">
         <form action="/dashboard" className="flex-1 flex gap-2">
           {status && <input type="hidden" name="status" value={status} />}
+          <select
+            name="type"
+            defaultValue={type}
+            aria-label="Customer type"
+            className="rounded-lg px-2.5 py-2.5 text-sm outline-none max-w-[44%] sm:max-w-none"
+            style={{ background: '#161616', border: '1px solid #2e2e2e', color: '#f0f0f0' }}
+          >
+            <option value="">All customers</option>
+            {CUSTOMER_TYPES.map((t) => <option key={t} value={t}>{CUSTOMER_TYPE_LABELS[t]}</option>)}
+          </select>
           <input
             name="q"
             defaultValue={q}
@@ -208,6 +222,7 @@ export default async function DashboardPage({ searchParams }: Props) {
                           {isFresh(job) && <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: '#3b82f6' }} title="New" />}
                           {job.customer_name}
                         </Link>
+                        <CustomerTag job={job} />
                         <div className="text-xs mt-0.5 flex flex-wrap gap-x-3" style={{ color: '#888888' }}>
                           {job.customer_phone && <a href={`tel:${job.customer_phone}`} className="hover:underline">{job.customer_phone}</a>}
                           {job.customer_email && <a href={`mailto:${job.customer_email}`} className="hover:underline truncate max-w-[200px]">{job.customer_email}</a>}
@@ -257,6 +272,7 @@ export default async function DashboardPage({ searchParams }: Props) {
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" style={{ background: 'rgba(59,130,246,0.2)', color: '#93c5fd' }}>New</span>
                       )}
                     </div>
+                    <CustomerTag job={job} />
                     <p className="text-sm mb-2" style={{ color: '#b0b0b0' }}>{job.property_address}</p>
                     <div className="flex items-center justify-between text-xs" style={{ color: '#888888' }}>
                       <span>{serviceLabel(job)} · {timeAgo(job.created_at)}</span>
@@ -299,4 +315,18 @@ function Stat({ label, value, hint, accent, href }: { label: string; value: stri
     </div>
   )
   return href ? <Link href={href}>{body}</Link> : body
+}
+
+function CustomerTag({ job }: { job: Job }) {
+  if (!job.customer_type && !job.company_name) return null
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 mt-1 mb-0.5">
+      {job.customer_type && (
+        <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded" style={{ background: 'rgba(107,140,35,0.15)', color: '#9cc23a' }}>
+          {CUSTOMER_TYPE_LABELS[job.customer_type as CustomerType] ?? job.customer_type}
+        </span>
+      )}
+      {job.company_name && <span className="text-xs" style={{ color: '#c8c8c8' }}>{job.company_name}</span>}
+    </div>
+  )
 }

@@ -29,6 +29,8 @@ alter table public.jobs add column if not exists utm_source        text;
 alter table public.jobs add column if not exists utm_medium        text;
 alter table public.jobs add column if not exists utm_campaign      text;
 alter table public.jobs add column if not exists service_selection text;
+alter table public.jobs add column if not exists customer_type     text;
+alter table public.jobs add column if not exists company_name      text;
 alter table public.jobs add column if not exists internal_notes    text;
 alter table public.jobs add column if not exists quote_amount      numeric;
 

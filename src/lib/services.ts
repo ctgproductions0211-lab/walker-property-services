@@ -20,6 +20,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       'Eviction Cleanouts',
       'Foreclosure Cleanouts',
       'Multifamily Property Services',
+      'Moving & Furniture Removal Assistance',
     ],
   },
   {
@@ -81,6 +82,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       'Getting a property ready to list or lease involves more than a cleanout. Our property preparation service coordinates everything needed to present a clean, attractive, move-in-ready space — from initial clearing to final touch-ups. We work with sellers, landlords, and real estate professionals across the Philadelphia area.',
     items: [
       'Property Preparation for Sale or Leasing',
+      'Basic Maintenance Support',
     ],
   },
 ]

@@ -16,6 +16,8 @@ import QuoteForm from './_components/QuoteForm'
 import NotesForm from './_components/NotesForm'
 import FileUploadSection from './_components/FileUploadSection'
 import DeleteJobButton from '../../_components/DeleteJobButton'
+import { CUSTOMER_TYPE_LABELS } from '@/lib/audiences'
+import type { CustomerType } from '@/lib/audiences'
 
 const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
   received:    { bg: 'rgba(59,130,246,0.15)',  text: '#93c5fd' },
@@ -110,6 +112,8 @@ export default async function JobDetailPage({ params }: Props) {
           <Card title="Job Information">
             <div className="grid grid-cols-2 gap-4">
               <Detail label="Service Type" value={JOB_TYPE_LABELS[job.job_type] ?? job.job_type} />
+              {job.customer_type && <Detail label="Customer Type" value={CUSTOMER_TYPE_LABELS[job.customer_type as CustomerType] ?? job.customer_type} />}
+              {job.company_name && <Detail label="Company" value={job.company_name} />}
               <Detail label="Submitted" value={new Date(job.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} />
               {job.service_selection && (
                 <div className="col-span-2">

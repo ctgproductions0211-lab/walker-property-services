@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { SERVICE_CATEGORIES, getCategoryBySlug } from '@/lib/services'
 import { SERVICE_SEO } from '@/lib/service-seo'
 import { NORTHEAST_PHILLY } from '@/lib/seo'
+import { DEMOLITION_NOTE } from '@/lib/audiences'
 import { getSiteUrl } from '@/lib/site-url'
 import Footer from '@/components/Footer'
 import SiteHeader from '@/components/SiteHeader'
@@ -121,6 +122,7 @@ export default async function CategoryPage({ params }: Props) {
         <p className="text-base sm:text-lg leading-relaxed mb-8" style={{ color: '#a8a8a8' }}>
           {category.intro}
         </p>
+        {slug === 'demolition' && <p className="text-xs -mt-5 mb-8" style={{ color: '#8a8a8a' }}>{DEMOLITION_NOTE}</p>}
 
         <div className="flex flex-col sm:flex-row gap-3 mb-12">
           <Link href="/submit" className="px-7 py-3.5 rounded-xl font-semibold text-center transition-all hover:brightness-110" style={{ background: GREEN, color: '#fff' }}>
