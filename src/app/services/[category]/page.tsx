@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { SERVICE_CATEGORIES, getCategoryBySlug } from '@/lib/services'
 import { SERVICE_SEO } from '@/lib/service-seo'
-import { NORTHEAST_PHILLY } from '@/lib/seo'
+import { BUSINESS, NORTHEAST_PHILLY } from '@/lib/seo'
 import { DEMOLITION_NOTE } from '@/lib/audiences'
 import { getSiteUrl } from '@/lib/site-url'
 import Footer from '@/components/Footer'
@@ -215,6 +215,9 @@ export default async function CategoryPage({ params }: Props) {
           <Link href="/submit" className="inline-block px-8 py-4 rounded-xl font-semibold transition-all hover:brightness-110" style={{ background: GREEN, color: '#fff' }}>
             Request a Free Quote
           </Link>
+          <p className="mt-4 text-sm" style={{ color: '#a8a8a8' }}>
+            or call <a href={BUSINESS.phoneHref} className="font-semibold hover:underline" style={{ color: GREEN_TEXT }}>{BUSINESS.phone}</a>
+          </p>
         </div>
 
         {(prev || next) && (

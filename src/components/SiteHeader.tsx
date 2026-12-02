@@ -5,9 +5,11 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 import { AUDIENCE_LINKS } from '@/lib/audiences'
+import { BUSINESS } from '@/lib/seo'
 
 const NAV = [
   { href: '/services',          label: 'Services' },
+  { href: '/our-work',          label: 'Our Work' },
   { href: '/locations',         label: 'Service Areas' },
   { href: '/about',             label: 'About' },
   { href: '/faq',               label: 'FAQ' },
@@ -56,7 +58,7 @@ export default function SiteHeader() {
               ))}
             </div>
           </details>
-          {NAV.map(({ href, label }) => (
+          {NAV.filter((n) => n.href !== '/faq').map(({ href, label }) => (
             <Link
               key={href}
               href={href}
@@ -77,6 +79,17 @@ export default function SiteHeader() {
           >
             Staff Login
           </Link>
+          <a
+            href={BUSINESS.phoneHref}
+            aria-label={`Call ${BUSINESS.phone}`}
+            className="flex items-center gap-2 text-sm px-2.5 py-2 rounded-lg border transition-colors hover:bg-white/5 whitespace-nowrap"
+            style={{ color: '#f0f0f0', borderColor: '#2e2e2e' }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9cc23a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+            </svg>
+            <span className="hidden 2xl:inline">{BUSINESS.phone}</span>
+          </a>
           <Link
             href="/submit"
             className="text-sm px-4 py-2 rounded-lg font-semibold transition-all hover:brightness-110 whitespace-nowrap"

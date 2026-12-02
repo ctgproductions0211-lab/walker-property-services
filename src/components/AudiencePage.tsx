@@ -2,8 +2,9 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 import SiteHeader from '@/components/SiteHeader'
 import JsonLd from '@/components/JsonLd'
+import Reveal from '@/components/Reveal'
 import { getSiteUrl } from '@/lib/site-url'
-import { breadcrumbJsonLd, pageJsonLd } from '@/lib/seo'
+import { BUSINESS, breadcrumbJsonLd, pageJsonLd } from '@/lib/seo'
 import { AUDIENCE_LINKS, CUSTOMER_TYPE_LABELS } from '@/lib/audiences'
 import type { AudiencePageData } from '@/lib/audiences'
 
@@ -71,13 +72,13 @@ export default function AudiencePage({ data }: { data: AudiencePageData }) {
             <Link href={quoteHref} className="px-7 py-3.5 rounded-xl font-semibold text-center hover:brightness-110" style={{ background: GREEN, color: '#fff' }}>
               {data.type === 'government' || data.type === 'commercial' ? 'Send an Inquiry' : 'Get a Free Quote'}
             </Link>
-            <Link href="/services" className="px-7 py-3.5 rounded-xl font-semibold text-center border hover:bg-white/5" style={{ color: '#f0f0f0', borderColor: '#333' }}>
-              All Services
-            </Link>
+            <a href={BUSINESS.phoneHref} className="px-7 py-3.5 rounded-xl font-semibold text-center border hover:bg-white/5" style={{ color: '#f0f0f0', borderColor: '#333' }}>
+              {`Call ${BUSINESS.phone}`}
+            </a>
           </div>
         </section>
 
-        <section className="rounded-2xl p-6 mb-12" style={CARD}>
+        <Reveal><section className="rounded-2xl p-6 mb-12" style={CARD}>
           <h2 className="text-xs uppercase tracking-widest font-semibold mb-4" style={{ color: '#a0a0a0' }}>Sound familiar?</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {data.pains.map((p) => (
@@ -90,16 +91,18 @@ export default function AudiencePage({ data }: { data: AudiencePageData }) {
           <p className="text-sm mt-5 font-medium" style={{ color: '#f0f0f0' }}>
             Walker Property Services handles it as one coordinated job. One call. One invoice. One vendor.
           </p>
-        </section>
+        </section></Reveal>
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6" style={{ color: '#f0f0f0' }}>What we do</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {data.services.map((s) => (
-              <div key={s.label} className="rounded-2xl p-5" style={CARD}>
-                <h3 className="font-semibold mb-1.5" style={{ color: GREEN_TEXT }}>{s.label}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: '#a8a8a8' }}>{s.desc}</p>
-              </div>
+            {data.services.map((s, i) => (
+              <Reveal key={s.label} delay={(i % 3) * 100}>
+                <div className="h-full rounded-2xl p-5" style={CARD}>
+                  <h3 className="font-semibold mb-1.5" style={{ color: GREEN_TEXT }}>{s.label}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: '#a8a8a8' }}>{s.desc}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
           {data.note && <p className="text-xs mt-4" style={{ color: '#8a8a8a' }}>{data.note}</p>}
@@ -125,11 +128,13 @@ export default function AudiencePage({ data }: { data: AudiencePageData }) {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6" style={{ color: '#f0f0f0' }}>What every client gets</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {CLIENT_PROMISES.map((c) => (
-              <div key={c.title} className="rounded-2xl p-5" style={CARD}>
-                <h3 className="font-semibold mb-1.5 text-sm" style={{ color: '#f0f0f0' }}>{c.title}</h3>
-                <p className="text-xs leading-relaxed" style={{ color: '#a0a0a0' }}>{c.desc}</p>
-              </div>
+            {CLIENT_PROMISES.map((c, i) => (
+              <Reveal key={c.title} delay={i * 90}>
+                <div className="h-full rounded-2xl p-5" style={CARD}>
+                  <h3 className="font-semibold mb-1.5 text-sm" style={{ color: '#f0f0f0' }}>{c.title}</h3>
+                  <p className="text-xs leading-relaxed" style={{ color: '#a0a0a0' }}>{c.desc}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -152,9 +157,14 @@ export default function AudiencePage({ data }: { data: AudiencePageData }) {
         <section className="rounded-2xl p-8 text-center mb-12" style={{ background: 'linear-gradient(135deg, rgba(107,140,35,0.22), rgba(107,140,35,0.05))', border: '1px solid rgba(107,140,35,0.35)' }}>
           <h2 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: '#f5f5f5' }}>Tell us about the property</h2>
           <p className="mb-6 text-sm" style={{ color: '#b0b0b0' }}>Address, a short description, and photos — your quote is free.</p>
-          <Link href={quoteHref} className="inline-block px-8 py-4 rounded-xl font-semibold hover:brightness-110" style={{ background: GREEN, color: '#fff' }}>
-            {data.type === 'government' || data.type === 'commercial' ? 'Send an Inquiry' : 'Request a Free Quote'}
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href={quoteHref} className="px-8 py-4 rounded-xl font-semibold hover:brightness-110" style={{ background: GREEN, color: '#fff' }}>
+              {data.type === 'government' || data.type === 'commercial' ? 'Send an Inquiry' : 'Request a Free Quote'}
+            </Link>
+            <a href={BUSINESS.phoneHref} className="px-8 py-4 rounded-xl font-semibold border hover:bg-white/5" style={{ color: '#f0f0f0', borderColor: 'rgba(255,255,255,0.25)' }}>
+              {`Call ${BUSINESS.phone}`}
+            </a>
+          </div>
         </section>
 
         <section>

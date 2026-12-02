@@ -2,6 +2,7 @@ import Link from 'next/link'
 import MobileQuoteBar from '@/components/MobileQuoteBar'
 import { SERVICE_CATEGORIES } from '@/lib/services'
 import { AUDIENCE_LINKS } from '@/lib/audiences'
+import { BUSINESS } from '@/lib/seo'
 
 const POPULAR_AREAS = [
   { name: 'Northeast Philadelphia', slug: 'northeast-philadelphia' },
@@ -19,6 +20,16 @@ export default function Footer() {
 
         {/* Contact & social */}
         <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+          <a
+            href={BUSINESS.phoneHref}
+            className="flex items-center gap-2 text-sm font-semibold transition-opacity hover:opacity-80"
+            style={{ color: '#9cc23a' }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+            </svg>
+            {BUSINESS.phone}
+          </a>
           <a
             href="mailto:Edward@walkerpropservices.com"
             className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70"
@@ -85,7 +96,9 @@ export default function Footer() {
           <Link href="/services"  className="text-xs hover:underline" style={{ color: '#888888' }}>Services</Link>
           <Link href="/about"     className="text-xs hover:underline" style={{ color: '#888888' }}>About</Link>
           <Link href="/locations" className="text-xs hover:underline" style={{ color: '#888888' }}>Locations</Link>
+          <Link href="/our-work"  className="text-xs hover:underline" style={{ color: '#888888' }}>Our Work</Link>
           <Link href="/faq"       className="text-xs hover:underline" style={{ color: '#888888' }}>FAQ</Link>
+          <Link href="/track"     className="text-xs hover:underline" style={{ color: '#888888' }}>Track a Job</Link>
           <Link href="/submit"    className="text-xs hover:underline" style={{ color: '#888888' }}>Request a Quote</Link>
           <Link href="/dashboard/login" className="text-xs hover:underline" style={{ color: '#888888' }}>Staff Login</Link>
         </div>

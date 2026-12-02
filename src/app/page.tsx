@@ -6,9 +6,13 @@ import SiteHeader from '@/components/SiteHeader'
 import JunkTruckAnimation from '@/components/JunkTruckAnimation'
 import { SERVICE_CATEGORIES } from '@/lib/services'
 import { LOCATION_REGIONS } from '@/lib/locations'
-import { businessJsonLd, NORTHEAST_PHILLY } from '@/lib/seo'
+import { BUSINESS, businessJsonLd, NORTHEAST_PHILLY } from '@/lib/seo'
 import { AI_ESTIMATES_ENABLED } from '@/lib/features'
 import { AUDIENCE_LINKS } from '@/lib/audiences'
+import Reveal from '@/components/Reveal'
+import BeforeAfter from '@/components/BeforeAfter'
+import Reviews from '@/components/Reviews'
+import { WORK_PROJECTS } from '@/lib/work'
 
 export const metadata: Metadata = {
   title: 'Philadelphia Junk Removal, Cleanouts & Demolition | Walker',
@@ -96,6 +100,13 @@ export default function HomePage() {
                 </Link>
               </div>
 
+              <p className="hidden sm:block mt-3 lg:mt-4 text-sm" style={{ color: '#a0a0a0' }}>
+                Prefer to talk?{' '}
+                <a href={BUSINESS.phoneHref} className="font-semibold hover:underline" style={{ color: GREEN_LIGHT }}>
+                  {`Call ${BUSINESS.phone}`}
+                </a>
+              </p>
+
               <ul className="hidden sm:grid mt-5 lg:mt-6 grid-cols-2 gap-x-4 gap-y-1.5 text-sm max-w-md mx-auto lg:mx-0 text-left" style={{ color: '#a0a0a0' }}>
                 {['Free estimates', AI_ESTIMATES_ENABLED ? 'Instant photo quotes' : 'Quotes from photos', 'Before & after photos', 'Track your job online'].map((t) => (
                   <li key={t} className="flex items-center gap-2">
@@ -144,17 +155,18 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto">
             <SectionHeading eyebrow="Who we serve" title="Choose your path" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {AUDIENCE_LINKS.map(({ href, label, short }) => (
+              {AUDIENCE_LINKS.map(({ href, label, short }, i) => (
+                <Reveal key={href} delay={(i % 3) * 100}>
                 <Link
-                  key={href}
                   href={href}
-                  className="group rounded-2xl p-6 flex flex-col gap-2 transition-all hover:-translate-y-0.5"
+                  className="group h-full rounded-2xl p-6 flex flex-col gap-2 transition-all hover:-translate-y-0.5"
                   style={{ background: '#161616', border: '1px solid #2a2a2a' }}
                 >
                   <h3 className="font-semibold" style={{ color: GREEN_LIGHT }}>{label}</h3>
                   <p className="text-sm leading-relaxed flex-1" style={{ color: '#9a9a9a' }}>{short}</p>
                   <span className="text-sm mt-2 transition-transform group-hover:translate-x-1" style={{ color: '#f0f0f0' }}>See how we help →</span>
                 </Link>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -164,6 +176,7 @@ export default function HomePage() {
         <section className="px-4 sm:px-6 py-16 sm:py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto">
             <SectionHeading eyebrow="What we do" title="Services built for property owners" />
+            <Reveal>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {SERVICE_CATEGORIES.map((c, i) => (
                 <Link
@@ -181,6 +194,7 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
+            </Reveal>
           </div>
         </section>
 
@@ -188,6 +202,7 @@ export default function HomePage() {
         <section className="px-4 sm:px-6 py-16 sm:py-20 border-t border-white/10" style={{ background: '#111111' }}>
           <div className="max-w-6xl mx-auto">
             <SectionHeading eyebrow="How it works" title="From request to cleared out in three steps" />
+            <Reveal>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {STEPS.map((s, i) => (
                 <div key={s.title} className="rounded-2xl p-6" style={{ background: '#161616', border: '1px solid #2a2a2a' }}>
@@ -202,6 +217,7 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+            </Reveal>
             <div className="text-center mt-10">
               <Link href="/submit" className="inline-block px-7 py-3.5 rounded-xl font-semibold transition-all hover:brightness-110" style={{ background: GREEN, color: '#fff' }}>
                 Start your request
@@ -223,7 +239,8 @@ export default function HomePage() {
                 job so your unit, listing, or renovation stays on schedule.
               </p>
             </div>
-            <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Reveal className="lg:col-span-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {REASONS.map((r) => (
                 <div key={r.title} className="rounded-2xl p-5" style={{ background: '#161616', border: '1px solid #2a2a2a' }}>
                   <h3 className="font-semibold mb-1.5" style={{ color: '#f0f0f0' }}>{r.title}</h3>
@@ -231,6 +248,36 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Recent work */}
+        <section className="px-4 sm:px-6 py-16 sm:py-20 border-t border-white/10">
+          <div className="max-w-6xl mx-auto">
+            <SectionHeading eyebrow="Recent work" title="Drag to see the difference" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {WORK_PROJECTS.slice(0, 3).map((p, i) => (
+                <Reveal key={p.slug} delay={i * 120}>
+                  <BeforeAfter before={p.before} after={p.after} alt={p.title} />
+                  <h3 className="mt-3 font-semibold" style={{ color: '#f0f0f0' }}>{p.title}</h3>
+                  <p className="text-sm" style={{ color: '#9a9a9a' }}>{p.service}</p>
+                </Reveal>
+              ))}
+            </div>
+            <div className="text-center mt-8">
+              <Link href="/our-work" className="inline-block px-6 py-3 rounded-xl font-semibold border hover:bg-white/5" style={{ color: '#f0f0f0', borderColor: '#333' }}>
+                See all our work →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Reviews */}
+        <section className="px-4 sm:px-6 py-16 sm:py-20 border-t border-white/10" style={{ background: '#111111' }}>
+          <div className="max-w-6xl mx-auto">
+            <SectionHeading eyebrow="Reviews" title="What customers say" />
+            <Reviews limit={4} />
           </div>
         </section>
 
@@ -274,9 +321,9 @@ export default function HomePage() {
               <Link href="/submit" className="px-8 py-4 rounded-xl font-semibold transition-all hover:brightness-110" style={{ background: GREEN, color: '#fff' }}>
                 Request a Job
               </Link>
-              <Link href="/track" className="px-8 py-4 rounded-xl font-semibold border transition-colors hover:bg-white/5" style={{ color: '#f0f0f0', borderColor: 'rgba(255,255,255,0.2)' }}>
-                Track My Job
-              </Link>
+              <a href={BUSINESS.phoneHref} className="px-8 py-4 rounded-xl font-semibold border transition-colors hover:bg-white/5" style={{ color: '#f0f0f0', borderColor: 'rgba(255,255,255,0.2)' }}>
+                {`Call ${BUSINESS.phone}`}
+              </a>
             </div>
           </div>
         </section>
@@ -289,9 +336,9 @@ export default function HomePage() {
 
 function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
-    <div className="text-center mb-10">
+    <Reveal className="text-center mb-10">
       <p className="text-xs uppercase tracking-widest font-semibold mb-3" style={{ color: GREEN_LIGHT }}>{eyebrow}</p>
       <h2 className="text-3xl sm:text-4xl font-bold leading-tight" style={{ color: '#f0f0f0' }}>{title}</h2>
-    </div>
+    </Reveal>
   )
 }

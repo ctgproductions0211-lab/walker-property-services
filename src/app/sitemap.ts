@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/submit`,             priority: 0.8, changeFrequency: 'monthly' },
     { url: `${BASE_URL}/property-managers`,  priority: 0.8, changeFrequency: 'monthly' },
     { url: `${BASE_URL}/developers`,         priority: 0.8, changeFrequency: 'monthly' },
+    { url: `${BASE_URL}/our-work`,           priority: 0.8, changeFrequency: 'weekly'  },
     { url: `${BASE_URL}/homeowners`,         priority: 0.8, changeFrequency: 'monthly' },
     { url: `${BASE_URL}/commercial`,         priority: 0.8, changeFrequency: 'monthly' },
     { url: `${BASE_URL}/government`,         priority: 0.7, changeFrequency: 'monthly' },

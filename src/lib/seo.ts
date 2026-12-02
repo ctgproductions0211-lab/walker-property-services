@@ -3,6 +3,8 @@ import { getSiteUrl } from '@/lib/site-url'
 export const BUSINESS = {
   name: 'Walker Property Services',
   email: 'Edward@walkerpropservices.com',
+  phone: '(267) 761-8500',
+  phoneHref: 'tel:+12677618500',
   instagram: 'https://www.instagram.com/walker_a.n.d/',
   description:
     'Philadelphia property services company providing junk removal, property cleanouts, estate and eviction cleanouts, interior demolition, tenant turnovers, painting, and dumpster rentals across Philadelphia, Northeast Philadelphia, the Main Line, and the PA/NJ/DE tri-state area.',
@@ -67,6 +69,7 @@ export function businessJsonLd(areaServed: string[]) {
     name: BUSINESS.name,
     url,
     email: BUSINESS.email,
+    telephone: '+1-267-761-8500',
     image: `${url}/logo.jpg`,
     logo: `${url}/logo.jpg`,
     description: BUSINESS.description,

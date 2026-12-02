@@ -145,7 +145,7 @@ export const AUDIENCE_PAGES: Record<'homeowner' | 'commercial' | 'government' | 
     ],
     extra: {
       heading: 'Solicitations & bids',
-      body: 'Send RFQs, solicitations, and bid invitations to Edward@walkerpropservices.com, or submit a request below. Our capabilities statement is available on request.',
+      body: 'Send RFQs, solicitations, and bid invitations to Edward@walkerpropservices.com, call (267) 761-8500, or submit a request below. Our capabilities statement is available on request.',
       bullets: ['Request our capabilities statement', 'Send scopes, RFQs, and solicitations by email', 'Scattered-site scheduling', 'Documented work for every unit'],
     },
     faqs: [
