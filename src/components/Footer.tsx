@@ -100,6 +100,7 @@ export default function Footer() {
           <Link href="/faq"       className="text-xs hover:underline" style={{ color: '#888888' }}>FAQ</Link>
           <Link href="/track"     className="text-xs hover:underline" style={{ color: '#888888' }}>Track a Job</Link>
           <Link href="/submit"    className="text-xs hover:underline" style={{ color: '#888888' }}>Request a Quote</Link>
+          <a href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent('Vendor / partnership inquiry')}`} className="text-xs hover:underline" style={{ color: '#888888' }}>Vendors &amp; Partners</a>
           <Link href="/privacy"   className="text-xs hover:underline" style={{ color: '#888888' }}>Privacy</Link>
           <a href="/dashboard/login" className="text-xs hover:underline" style={{ color: '#888888' }}>Staff Login</a>
         </div>
