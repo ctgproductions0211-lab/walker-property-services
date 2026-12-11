@@ -14,8 +14,8 @@ function esc(value: string): string {
     .replace(/'/g, '&#39;')
 }
 
-const NOTIFY_EMAIL = 'ctgproductions0211@gmail.com'
-const FROM_EMAIL   = 'Walker Property Services <onboarding@resend.dev>'
+const NOTIFY_EMAIL = 'edward@walkerpropservices.com'
+const FROM_EMAIL   = 'Walker Property Services <notifications@walkerpropservices.com>'
 
 interface JobNotificationParams {
   customerName:    string
