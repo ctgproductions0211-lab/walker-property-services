@@ -46,8 +46,10 @@ government, realtor → commercial; blank → unknown.
 2. Open variable **Const - GA4 Measurement ID** and replace `G-XXXXXXXXXX` with the
    Measurement ID from GA4 → Admin → Data streams → web stream.
 3. **Pause or delete any older GA4 / Google tag that sends page views** (for example one on
-   "All Pages" or "History Change"). Otherwise page views are double-counted and the raw
-   URL (with tracking codes) is sent.
+   "All Pages" or "History Change"), and any existing tag that forwards the `generate_lead`
+   custom event. Otherwise page views and leads are double-counted and the raw URL (with
+   tracking codes) is sent.
+   Order: merge and deploy the site change first, then publish this container the same day.
 4. Confirm **GA4 - Google tag** fires on *Initialization - All Pages*.
 5. Preview, then Submit/Publish.
 
