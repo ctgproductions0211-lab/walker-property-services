@@ -12,6 +12,7 @@ export default function MobileQuoteBar() {
 
   return (
     <div
+      data-analytics-location="mobile_bar"
       className="sm:hidden fixed bottom-0 inset-x-0 z-40 px-4 pt-3 border-t border-white/10 backdrop-blur"
       style={{ background: 'rgba(13,13,13,0.92)', paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}
     >
