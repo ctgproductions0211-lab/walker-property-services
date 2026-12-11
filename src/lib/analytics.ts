@@ -54,7 +54,20 @@ export function dataLayer(): unknown[] {
 /** Pushes one event to the dataLayer. Silently does nothing where analytics is off. */
 export function track(event: string, params: AnalyticsParams = {}) {
   if (typeof window === 'undefined' || !analyticsEnabled(window.location.pathname)) return
-  dataLayer().push({ event, ...sanitizeParams(params) })
+  dataLayer().push({ event, ...CLEARED_EVENT_PARAMS, ...sanitizeParams(params) })
+}
+
+// GTM's data layer remembers every key ever pushed. Resetting the event-specific keys
+// on each push stops, say, a service page's service_category leaking into a later
+// phone click on another page. Page context keys are deliberately kept.
+const CLEARED_EVENT_PARAMS: Record<string, undefined> = Object.fromEntries(
+  [...ALLOWED_PARAMS].filter((k) => !URL_PARAMS.has(k) && k !== 'page_type').map((k) => [k, undefined])
+)
+
+/** Sets the (redacted) page context without an event, e.g. before GTM first loads. */
+export function setPageContext(params: AnalyticsParams) {
+  if (typeof window === 'undefined' || !analyticsEnabled(window.location.pathname)) return
+  dataLayer().push(sanitizeParams(params))
 }
 
 // ── Where analytics runs ──────────────────────────────────────────────────────

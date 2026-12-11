@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import {
   GTM_ID, analyticsEnabled, applyAnalyticsOverride, captureUtm, dataLayer, isBusinessEmailHref,
   isBusinessPhoneHref, isPortalPath, mailtoInquiryType, pageType, redactReferrer, redactTitle,
-  redactUrl, rememberServiceCategory, serviceCategoryFromPath, track,
+  redactUrl, rememberServiceCategory, serviceCategoryFromPath, setPageContext, track,
 } from '@/lib/analytics'
 
 // Visitors in these regions see no consent banner, so analytics and ads storage
@@ -80,15 +80,18 @@ export default function Analytics() {
 
     // Wait a tick so the new page's <title> is in place.
     const t = setTimeout(() => {
-      loadGtm() // queues consent defaults + gtm.js ahead of the first page view
-      track('virtual_page_view', {
+      const context = {
         page_location: location,
         page_path: new URL(location).pathname,
         page_title: redactTitle(pathname, document.title),
         page_referrer: referrer,
         page_type: type,
-        service_category: category,
-      })
+      }
+      // On first load: redacted page context, then consent defaults and gtm.js, all
+      // queued before GTM starts so the Google tag never sees the raw URL.
+      if (!gtmLoaded) setPageContext(context)
+      loadGtm()
+      track('virtual_page_view', { ...context, service_category: category })
       if (category) {
         rememberServiceCategory(category)
         track('service_page_view', { service_category: category, page_type: type })

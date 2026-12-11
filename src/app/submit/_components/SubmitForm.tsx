@@ -83,13 +83,15 @@ export default function SubmitForm({ instantEstimates = false }: { instantEstima
   // Analytics: form_start on first interaction, form_error when the server rejects it.
   // Only the selected options are reported, never what the visitor typed.
   const started = useRef(false)
-  function handleFirstInteraction() {
+  function handleFirstInteraction(e: React.SyntheticEvent) {
     if (started.current) return
     started.current = true
+    const target = e.target as HTMLSelectElement
+    const type = target.name === 'customer_type' ? target.value : customerType
     track('form_start', {
       form_name: 'quote_request',
-      lead_segment: leadSegment(customerType),
-      customer_type: customerType || 'not_specified',
+      lead_segment: leadSegment(type),
+      customer_type: type || 'not_specified',
       service_category: lastServiceCategory(),
     })
   }
