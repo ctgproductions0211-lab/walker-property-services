@@ -35,7 +35,7 @@ export default async function ConfirmationPage({ searchParams }: Props) {
   return (
     <div className="min-h-screen flex flex-col" style={{ background: '#111111' }}>
       <SiteHeader />
-      <LeadEvent />
+      <LeadEvent code={code} queued={Boolean(queued)} />
       <div className="flex-1 flex items-center justify-center px-6 py-12">
       <div className="max-w-md w-full text-center">
         {/* Checkmark */}

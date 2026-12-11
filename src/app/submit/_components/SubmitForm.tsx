@@ -1,9 +1,10 @@
 'use client'
 
-import { useActionState, useRef, useState } from 'react'
+import { useActionState, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { submitJob } from '@/lib/actions'
 import { CUSTOMER_TYPES, CUSTOMER_TYPE_LABELS } from '@/lib/audiences'
+import { lastServiceCategory, leadSegment, savePendingLead, storedUtm, track, UTM_KEYS } from '@/lib/analytics'
 
 const MAX_PHOTOS = 5
 // Vercel rejects request bodies over ~4.5 MB, so phone photos are shrunk before upload.
@@ -79,6 +80,23 @@ export default function SubmitForm({ instantEstimates = false }: { instantEstima
   )
   const isBusiness = customerType !== '' && customerType !== 'homeowner'
 
+  // Analytics: form_start on first interaction, form_error when the server rejects it.
+  // Only the selected options are reported, never what the visitor typed.
+  const started = useRef(false)
+  function handleFirstInteraction() {
+    if (started.current) return
+    started.current = true
+    track('form_start', {
+      form_name: 'quote_request',
+      lead_segment: leadSegment(customerType),
+      customer_type: customerType || 'not_specified',
+      service_category: lastServiceCategory(),
+    })
+  }
+  useEffect(() => {
+    if (state?.error) track('form_error', { form_name: 'quote_request', error_type: 'server_validation' })
+  }, [state])
+
   function handlePathChange(path: ServicePath) {
     setServicePath(path)
     setServiceDetail(null)
@@ -106,13 +124,24 @@ export default function SubmitForm({ instantEstimates = false }: { instantEstima
   }
 
   function formAction(formData: FormData) {
+    savePendingLead({
+      form_name: 'quote_request',
+      customer_type: String(formData.get('customer_type') ?? ''),
+      job_type: String(formData.get('job_type') ?? ''),
+      service_selection: String(formData.get('service_selection') ?? ''),
+      service_category: lastServiceCategory(),
+      has_photos: photos.length > 0,
+    })
+    // UTM tags: this URL's, or the ones saved from the page the visitor landed on.
+    const utm = storedUtm(window.location.search)
+    for (const key of UTM_KEYS) formData.set(key, utm[key] ?? '')
     formData.delete('photos')
     photos.forEach((p) => formData.append('photos', p))
     return dispatch(formData)
   }
 
   return (
-    <form action={formAction} className="flex flex-col gap-5">
+    <form action={formAction} onFocusCapture={handleFirstInteraction} onChangeCapture={handleFirstInteraction} className="flex flex-col gap-5">
       <input type="hidden" name="utm_source"   value={utmSource} />
       <input type="hidden" name="utm_medium"   value={utmMedium} />
       <input type="hidden" name="utm_campaign" value={utmCampaign} />

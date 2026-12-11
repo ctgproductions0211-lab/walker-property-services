@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase-server'
 import { logoutStaff } from '@/lib/actions'
+import MarkInternal from './_components/MarkInternal'
 
 async function getSession() {
   try {
@@ -22,6 +23,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: '#0d0d0d' }}>
+      {user && <MarkInternal />}
       {user && (
         <header className="border-b border-white/10 px-4 sm:px-6 py-3 sticky top-0 z-20 backdrop-blur" style={{ background: 'rgba(13,13,13,0.9)' }}>
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">

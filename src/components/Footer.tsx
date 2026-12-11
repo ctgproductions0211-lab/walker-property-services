@@ -100,7 +100,8 @@ export default function Footer() {
           <Link href="/faq"       className="text-xs hover:underline" style={{ color: '#888888' }}>FAQ</Link>
           <Link href="/track"     className="text-xs hover:underline" style={{ color: '#888888' }}>Track a Job</Link>
           <Link href="/submit"    className="text-xs hover:underline" style={{ color: '#888888' }}>Request a Quote</Link>
-          <Link href="/dashboard/login" className="text-xs hover:underline" style={{ color: '#888888' }}>Staff Login</Link>
+          <Link href="/privacy"   className="text-xs hover:underline" style={{ color: '#888888' }}>Privacy</Link>
+          <a href="/dashboard/login" className="text-xs hover:underline" style={{ color: '#888888' }}>Staff Login</a>
         </div>
 
         <p className="text-xs text-center max-w-lg" style={{ color: '#888888' }}>

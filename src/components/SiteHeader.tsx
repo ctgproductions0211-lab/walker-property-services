@@ -72,13 +72,13 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2 flex-shrink-0">
-          <Link
+          <a
             href="/dashboard/login"
             className="hidden xl:block text-sm px-3 py-2 rounded-lg border transition-colors hover:bg-white/5"
             style={{ color: '#c8c8c8', borderColor: '#2e2e2e' }}
           >
             Staff Login
-          </Link>
+          </a>
           <a
             href={BUSINESS.phoneHref}
             aria-label={`Call ${BUSINESS.phone}`}
@@ -129,9 +129,9 @@ export default function SiteHeader() {
                 </Link>
               ))}
               <div className="my-1 border-t" style={{ borderColor: '#2e2e2e' }} />
-              <Link href="/dashboard/login" className="block px-3 py-2.5 rounded-lg text-sm hover:bg-white/5" style={{ color: '#888888' }}>
+              <a href="/dashboard/login" className="block px-3 py-2.5 rounded-lg text-sm hover:bg-white/5" style={{ color: '#888888' }}>
                 Staff Login
-              </Link>
+              </a>
             </div>
           </details>
         </div>
