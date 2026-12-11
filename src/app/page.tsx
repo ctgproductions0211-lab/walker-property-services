@@ -5,7 +5,6 @@ import Footer from '@/components/Footer'
 import SiteHeader from '@/components/SiteHeader'
 import JunkTruckAnimation from '@/components/JunkTruckAnimation'
 import { SERVICE_CATEGORIES } from '@/lib/services'
-import { LOCATION_REGIONS } from '@/lib/locations'
 import { BUSINESS, businessJsonLd, NORTHEAST_PHILLY } from '@/lib/seo'
 import { AI_ESTIMATES_ENABLED } from '@/lib/features'
 import { AUDIENCE_LINKS } from '@/lib/audiences'
@@ -278,32 +277,6 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto">
             <SectionHeading eyebrow="Reviews" title="What customers say" />
             <Reviews limit={4} />
-          </div>
-        </section>
-
-        {/* Service area */}
-        <section className="px-4 sm:px-6 py-16 sm:py-20 border-t border-white/10">
-          <div className="max-w-4xl mx-auto text-center">
-            <SectionHeading eyebrow="Service area" title="Philadelphia and the tri-state area" />
-            <div className="flex flex-wrap justify-center gap-2 mb-8">
-              {LOCATION_REGIONS.map(({ region }) => (
-                <span key={region} className="px-4 py-2 rounded-full text-sm" style={{ background: '#161616', border: '1px solid #2a2a2a', color: '#d0d0d0' }}>
-                  {region}
-                </span>
-              ))}
-            </div>
-            <div className="rounded-2xl p-6 mb-8 text-left" style={{ background: '#161616', border: '1px solid rgba(107,140,35,0.35)' }}>
-              <h3 className="font-semibold mb-2" style={{ color: '#f0f0f0' }}>Junk removal &amp; cleanouts in Northeast Philadelphia</h3>
-              <p className="text-sm leading-relaxed mb-3" style={{ color: '#9a9a9a' }}>
-                We work all over the Northeast — {NORTHEAST_PHILLY.neighborhoods.slice(0, 10).join(', ')}, and more.
-              </p>
-              <Link href={`/locations/${NORTHEAST_PHILLY.slug}`} className="text-sm font-medium hover:underline" style={{ color: GREEN_LIGHT }}>
-                Northeast Philadelphia services →
-              </Link>
-            </div>
-            <Link href="/locations" className="text-sm font-medium hover:underline" style={{ color: GREEN_LIGHT }}>
-              Find your neighborhood →
-            </Link>
           </div>
         </section>
 
